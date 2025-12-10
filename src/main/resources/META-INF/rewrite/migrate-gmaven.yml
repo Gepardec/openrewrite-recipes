@@ -1,0 +1,17 @@
+type: specs.openrewrite.org/v1beta/recipe
+name: com.gepardec.eap8.common.recipes.maven.plugins.gmaven.MigrateGmavenPlugin
+displayName: Migrates gmaven-plugin to gmavenplus-plugin
+recipeList:
+  - org.openrewrite.maven.AddPluginDependency:
+      pluginGroupId: org.codehaus.gmaven
+      pluginArtifactId: gmaven-plugin
+      groupId: org.apache.groovy
+      artifactId: groovy
+      version: 4.0.24
+  - com.gepardec.eap8.common.recipes.maven.plugins.gmaven.MigrateSourceToScriptTag
+  - com.gepardec.common.recipes.maven.dependencies.ForcefullyChangePlugin:
+      groupId: org.codehaus.gmaven
+      artifactId: gmaven-plugin
+      newGroupId: org.codehaus.gmavenplus
+      newArtifactId: gmavenplus-plugin
+      newVersion: 3.0.2

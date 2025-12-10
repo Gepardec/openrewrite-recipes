@@ -1,0 +1,46 @@
+type: specs.openrewrite.org/v1beta/recipe
+name: com.gepardec.eap8.common.recipes.jersey.MigrateJersey
+displayName: Migrates jersey
+recipeList:
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: com.sun.jersey
+      oldArtifactId: jersey-client
+      newGroupId: org.glassfish.jersey.core
+      newArtifactId: jersey-client
+      newVersion: 3.1.10
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.sun.jersey.api.client.Client
+      newFullyQualifiedTypeName: jakarta.ws.rs.client.Client
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.sun.jersey.api.client.WebResource
+      newFullyQualifiedTypeName: jakarta.ws.rs.client.WebTarget
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.sun.jersey.api.client.ClientResponse
+      newFullyQualifiedTypeName: org.glassfish.jersey.client.ClientResponse
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.sun.jersey.api.client.config.ClientConfig
+      newFullyQualifiedTypeName: org.glassfish.jersey.client.ClientConfig
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.sun.jersey.api.client.config.DefaultClientConfig
+      newFullyQualifiedTypeName: org.glassfish.jersey.client.ClientConfig
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.sun.jersey.core.util.MultivaluedMapImpl
+      newFullyQualifiedTypeName: jakarta.ws.rs.core.MultivaluedHashMap
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.glassfish.jersey.client.ClientResponse
+      newFullyQualifiedTypeName: jakarta.ws.rs.core.Response
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: jakarta.ws.rs.client.Client resource(..)
+      newMethodName: target
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: jakarta.ws.rs.client.WebTarget type(..)
+      newMethodName: request
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: jakarta.ws.rs.core.Response getEntity(Class)
+      newMethodName: readEntity
+  - com.gepardec.eap8.common.recipes.internal.jersey.ReplaceClientCreateWithClientBuilder
+  - com.gepardec.eap8.common.recipes.internal.jersey.ReplaceJerseyPostWithFormPost
+  - com.gepardec.common.recipes.javaSE.WrapInTryWithResources:
+      autoClosableClassFqn: jakarta.ws.rs.client.Client
+      consumerMethodPattern: jakarta.ws.rs.client.WebTarget request(..)
+

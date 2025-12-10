@@ -1,0 +1,195 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.gepardec.eap8.common.recipes.jakarta.AdditionalDependencies
+displayName: Migrate additional dependencies for EAP-8
+recipeList:
+  - com.gepardec.eap8.JavaxDependencies
+  - com.gepardec.eap8.GlassFishDependencies
+  - com.gepardec.eap8.JBossSpecDependencies
+  - org.openrewrite.java.dependencies.ChangeDependency:
+        oldGroupId: com.sun.activation
+        oldArtifactId: jakarta.activation
+        newGroupId: jakarta.activation
+        newArtifactId: jakarta.activation-api
+        newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.hibernate.javax.persistence
+      oldArtifactId: hibernate-jpa-2.1-api
+      newGroupId: jakarta.persistence
+      newArtifactId: jakarta.persistence-api
+      newVersion: 3.2.0
+  - org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId:
+      oldGroupId: com.google.code.findbugs
+      oldArtifactId: jsr305
+      newGroupId: jakarta.annotation
+      newArtifactId: jakarta.annotation-api
+      newVersion: 3.0.0
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.gepardec.eap8.JavaxDependencies
+displayName: Migrate additional javax.* dependencies for EAP-8
+recipeList:
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: javax.activation
+      oldArtifactId: activation
+      newGroupId: jakarta.activation
+      newArtifactId: jakarta.activation-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: javax.jws
+      oldArtifactId: jsr181-api
+      newGroupId: jakarta.jws
+      newArtifactId: jakarta.jws-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: javax.annotation
+      oldArtifactId: jsr250-api
+      newGroupId: jakarta.annotation
+      newArtifactId: jakarta.annotation-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: javax.ejb
+      oldArtifactId: javax.ejb
+      newGroupId: jakarta.ejb
+      newArtifactId: jakarta.ejb-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: javax.inject
+      oldArtifactId: javax.inject
+      newGroupId: jakarta.inject
+      newArtifactId: jakarta.inject-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: javax.servlet
+      oldArtifactId: servlet-api
+      newGroupId: jakarta.servlet
+      newArtifactId: jakarta.servlet-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: javax.xml.soap
+      oldArtifactId: saaj-api
+      newGroupId: jakarta.xml.soap
+      newArtifactId: jakarta.xml.soap-api
+      newVersion: latest.release
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.gepardec.eap8.GlassFishDependencies
+displayName: Migrate glassfish dependencies for EAP-8
+recipeList:
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.glassfish.main
+      oldArtifactId: javax.ejb
+      newGroupId: jakarta.ejb
+      newArtifactId: jakarta.ejb-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.glassfish.main
+      oldArtifactId: javax.annotation
+      newGroupId: jakarta.annotation
+      newArtifactId: jakarta.annotation-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.glassfish.main
+      oldArtifactId: javax.jws
+      newGroupId: jakarta.jws
+      newArtifactId: jakarta.jws-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.glassfish.main
+      oldArtifactId: javax.jms
+      newGroupId: jakarta.jms
+      newArtifactId: jakarta.jms-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.glassfish.main
+      oldArtifactId: javax.transaction
+      newGroupId: jakarta.transaction
+      newArtifactId: jakarta.transaction-api
+      newVersion: latest.release
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.gepardec.eap8.JBossSpecDependencies
+displayName: Migrate jboss-spec dependencies for EAP-8
+recipeList:
+  - org.openrewrite.java.dependencies.ChangeDependency:
+        oldGroupId: org.jboss.spec.javax.annotation
+        oldArtifactId: jboss-annotations-api_1.3_spec
+        newGroupId: jakarta.annotation
+        newArtifactId: jakarta.annotation-api
+        newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.jboss.spec.javax.faces
+      oldArtifactId: jboss-jsf-api_2.3_spec
+      newGroupId: jakarta.faces
+      newArtifactId: jakarta.faces-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.jboss.spec.javax.faces
+      oldArtifactId: jboss-jsf-api_2.1_spec
+      newGroupId: jakarta.faces
+      newArtifactId: jakarta.faces-api
+      newVersion: 3.0.0
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.jboss.spec.javax.xml.bind
+      oldArtifactId: jboss-jaxb-api_2.3_spec
+      newGroupId: jakarta.xml.bind
+      newArtifactId: jakarta.xml.bind-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.jboss.spec.javax.xml.ws
+      oldArtifactId: jboss-jaxws-api_2.3_spec
+      newGroupId: jakarta.xml.ws
+      newArtifactId: jakarta.xml.ws-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.jboss.spec.javax.ws.rs
+      oldArtifactId: jboss-jaxrs-api_2.1_spec
+      newGroupId: jakarta.ws.rs
+      newArtifactId: jakarta.ws.rs-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.jboss.spec.javax.servlet
+      oldArtifactId: jboss-servlet-api_3.1_spec
+      newGroupId: jakarta.servlet
+      newArtifactId: jakarta.servlet-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.jboss.spec.javax.interceptor
+      oldArtifactId: jboss-interceptors-api_1.2_spec
+      newGroupId: jakarta.interceptor
+      newArtifactId: jakarta.interceptor-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.jboss.spec.javax.ejb
+      oldArtifactId: jboss-ejb-api_3.2_spec
+      newGroupId: jakarta.ejb
+      newArtifactId: jakarta.ejb-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.jboss.spec.javax.transaction
+      oldArtifactId: jboss-transaction-api_1.2_spec
+      newGroupId: jakarta.transaction
+      newArtifactId: jakarta.transaction-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.jboss.spec.javax.transaction
+      oldArtifactId: jboss-transaction-api_1.3_spec
+      newGroupId: jakarta.transaction
+      newArtifactId: jakarta.transaction-api
+      newVersion: latest.release
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.jboss.spec.javax.resource
+      oldArtifactId: jboss-connector-api_1.7_spec
+      newGroupId: jakarta.resource
+      newArtifactId: jakarta.resource-api
+      newVersion: latest.release
+
+  - org.openrewrite.java.dependencies.ChangeDependency: # jboss.spec -> jboss.spec
+      oldGroupId: org.jboss.spec.javax.xml.soap
+      oldArtifactId: jboss-saaj-api_1.3_spec
+      newGroupId: org.jboss.spec.jakarta.xml.soap
+      newArtifactId: jboss-saaj-api_3.0_spec
+      newVersion: latest.release
